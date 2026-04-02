@@ -1,101 +1,138 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useBridge } from '@/components/bridge-provider';
+import BalanceChip from '@/components/ui/balance-chip';
+import GameCard from '@/components/game-card';
+import LoadingSpinner from '@/components/ui/loading-spinner';
+import { SPIN_ENTRY_FEE, SCRATCH_ENTRY_FEE, TICKET_PRICE } from '@/lib/prize-engine';
+import { formatTZS } from '@/lib/utils';
+
+const GAMES = [
+  {
+    title: 'Spin & Win',
+    subtitle: 'Spin the wheel, win big',
+    emoji: '🎰',
+    href: '/spin-win',
+    gradient: 'linear-gradient(135deg, #3A0070 0%, #6A0DAD 50%, #100020 100%)',
+    entryFee: SPIN_ENTRY_FEE,
+    badge: 'Hot 🔥',
+  },
+  {
+    title: 'Scratch Card',
+    subtitle: 'Scratch to reveal your prize',
+    emoji: '🃏',
+    href: '/scratch-card',
+    gradient: 'linear-gradient(135deg, #1A5030 0%, #0A3020 100%)',
+    entryFee: SCRATCH_ENTRY_FEE,
+  },
+  {
+    title: 'Quiz Trivia',
+    subtitle: 'Answer & earn AzamPoints',
+    emoji: '🧠',
+    href: '/quiz',
+    gradient: 'linear-gradient(135deg, #0A2040 0%, #020B18 100%)',
+    isFree: true,
+    badge: 'Free',
+  },
+  {
+    title: 'Lucky Draw',
+    subtitle: 'Buy tickets, win the jackpot',
+    emoji: '🎟️',
+    href: '/lucky-draw',
+    gradient: 'linear-gradient(135deg, #4A0000 0%, #1A0000 100%)',
+    entryFee: TICKET_PRICE,
+  },
+];
+
+export default function HomePage() {
+  const { userInfo, balance, isReady, isMock, bridge } = useBridge();
+
+  const handleClose = () => bridge.closeMiniApp();
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main
+      className="flex min-h-dvh flex-col"
+      style={{ background: 'radial-gradient(ellipse at top, #1A1040 0%, #0B0B1E 100%)' }}
+    >
+      {/* Header */}
+      <header className="flex items-center justify-between px-4 pt-safe pb-2 pt-6">
+        <div className="flex items-center gap-2">
+          {/* AzamPesa wordmark */}
+          <span className="font-display text-lg font-bold" style={{ color: '#00A7BC' }}>
+            AzamPesa
+          </span>
+          <span className="rounded-full bg-[#7C4DFF]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#7C4DFF]">
+            Games
+          </span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <div className="flex items-center gap-3">
+          <BalanceChip />
+          <button
+            onClick={handleClose}
+            aria-label="Close"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/70 active:scale-90 transition-transform"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      {/* Greeting */}
+      <div className="px-4 pt-4 pb-2">
+        {!isReady ? (
+          <div className="flex items-center gap-2 text-white/50">
+            <LoadingSpinner size={16} className="text-white/50" />
+            <span className="text-sm">Loading…</span>
+          </div>
+        ) : (
+          <>
+            <h1 className="font-display text-2xl font-bold text-white">
+              Hello, {userInfo?.firstName ?? 'there'} 👋
+            </h1>
+            <p className="mt-1 text-sm text-white/50">
+              {balance ? `Wallet: ${formatTZS(balance.amount)}` : 'Pick a game and play!'}
+            </p>
+          </>
+        )}
+        {isMock && (
+          <span className="mt-2 inline-block rounded-full bg-yellow-500/20 px-2 py-0.5 text-[10px] font-semibold text-yellow-400">
+            DEV MODE
+          </span>
+        )}
+      </div>
+
+      {/* Section title */}
+      <div className="px-4 pb-3 pt-4">
+        <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-white/40">
+          Choose a Game
+        </h2>
+      </div>
+
+      {/* 2×2 Game Grid */}
+      <div className="grid grid-cols-2 gap-3 px-4 pb-8">
+        {GAMES.map((game) => (
+          <GameCard key={game.href} {...game} />
+        ))}
+      </div>
+
+      {/* Star decorations */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        {Array.from({ length: 30 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full bg-white"
+            style={{
+              width: `${1 + (i % 3)}px`,
+              height: `${1 + (i % 3)}px`,
+              top: `${(i * 3.7) % 100}%`,
+              left: `${(i * 3.3 + 10) % 100}%`,
+              opacity: 0.1 + (i % 5) * 0.05,
+            }}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        ))}
+      </div>
+    </main>
   );
 }

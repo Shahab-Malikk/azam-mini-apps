@@ -1,27 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --azam-teal: #00A7BC;
+  }
+
+  html {
+    /* Prevent pull-to-refresh and overscroll bounce in WebView */
+    overscroll-behavior: none;
+    /* Disable text selection (feels native) */
+    -webkit-user-select: none;
+    user-select: none;
+    /* Disable callout on long press */
+    -webkit-touch-callout: none;
+    height: 100%;
+  }
+
+  body {
+    /* Disable tap highlight flash on Android */
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100dvh;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply w-full rounded-2xl px-6 py-4 font-semibold text-white transition-transform
+           active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+    background: var(--azam-teal);
+  }
+
+  .btn-gold {
+    @apply w-full rounded-2xl px-6 py-4 font-bold text-[#100020] transition-transform
+           active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+    background: #FFD700;
+  }
+
+  .btn-ghost {
+    @apply w-full rounded-2xl border border-white/30 px-6 py-4 font-semibold
+           text-white/80 transition-transform active:scale-95;
+  }
+
+  .btn-danger {
+    @apply w-full rounded-2xl px-6 py-4 font-semibold text-white transition-transform
+           active:scale-95;
+    background: #CC2200;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm;
+  }
+
+  .game-page {
+    @apply flex min-h-dvh flex-col;
+  }
+
+  .page-header {
+    @apply flex items-center justify-between px-4 py-4;
+  }
+
+  .screen-center {
+    @apply flex flex-1 flex-col items-center justify-center px-4;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .glow-gold {
+    box-shadow: 0 0 20px #FFD700, 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 16px rgba(0, 167, 188, 0.6);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  /* Perforation dots for lottery ticket */
+  .ticket-perf {
+    background-image: radial-gradient(circle, #CC0000 40%, transparent 40%);
+    background-size: 12px 12px;
+    background-repeat: repeat-x;
   }
 }
