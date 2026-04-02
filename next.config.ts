@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
-  output: 'export',
+  // No 'output: export' — Vercel serves Next.js natively (headers, preview URLs, edge CDN all work)
   trailingSlash: true,
   images: { unoptimized: true },
   async headers() {
@@ -10,7 +10,8 @@ const config: NextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // Allow embedding in AzamPesa WebView (same origin is fine, cross-origin load must be allowed)
+          { key: 'X-Frame-Options', value: 'ALLOWALL' },
           {
             key: 'Content-Security-Policy',
             value:
