@@ -78,6 +78,12 @@ function bridge(): Promise<FlutterInAppWebView> {
   return bridgePromise;
 }
 
+// Called by BridgeProvider when it falls back to mock — clears the rejected singleton
+// so AzamBridge is not accidentally used again in that session.
+export function resetBridgePromise() {
+  bridgePromise = null;
+}
+
 export const AzamBridge = {
   async getUserInfo(): Promise<UserInfo> {
     const b = await bridge();
